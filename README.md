@@ -1,9 +1,10 @@
 # Example Playwright Check Suite deployed with Terraform
 
 * [What are Playwright Check Suites?](https://www.checklyhq.com/docs/detect/synthetic-monitoring/playwright-checks/overview/)
-* [Checkly Terraform provider](https://registry.terraform.io/providers/checkly/checkly/latest/docs)
+* [Getting started with the Terraform provider for Checkly](https://www.checklyhq.com/docs/integrations/iac/terraform/overview/)
+* [Checkly Terraform provider docs](https://registry.terraform.io/providers/checkly/checkly/latest/docs)
 
-We recommend using the [Checkly CLI](https://www.checklyhq.com/docs/cli/overview/) with PW check suites for the best experience. For example, the CLI automatically bundles necessary Playwright files, while with Terraform this is a bit more work.
+**Note: We recommend using the [Checkly CLI](https://www.checklyhq.com/docs/cli/overview/) instead of Terraform to deploy PW check suites, since the CLI generally offers a better experience.** For example, the CLI automatically bundles necessary Playwright files, while with Terraform this is a bit more work. That being said, PW check suites are also supported with our Terraform provider, as shown in this repository.
 
 ## Playwright code bundle
 
