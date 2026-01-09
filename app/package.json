@@ -1,0 +1,15 @@
+{
+  "name": "pw-checks-with-terraform-example",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.2.0",
+    "jiti": "^2.5.1",
+    "typescript": "^5.9.2"
+  }
+}
