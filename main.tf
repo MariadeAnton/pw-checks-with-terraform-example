@@ -2,13 +2,16 @@ terraform {
   required_providers {
     checkly = {
       source = "checkly/checkly"
-      version = "~> 1.0"
+      version = "~> 1.19"
     }
   }
 }
 
 variable "checkly_api_key" {}
 variable "checkly_account_id" {}
+variable "super_secret" {
+  sensitive = true
+}
 
 provider "checkly" {
   api_key = var.checkly_api_key
@@ -50,6 +53,19 @@ resource "checkly_playwright_check_suite" "example-pw-check-with-tf" {
   locations = [
     "eu-central-1"
   ]
+
+  # Plain text env var - visible in Checkly UI and in this file
+  environment_variable {
+    key   = "DATACENTER"
+    value = "eu-west-rocks"
+  }
+
+  # Secret env var - hidden in Checkly UI, value provided at apply time via TF_VAR_super_secret
+  environment_variable {
+    key    = "SUPER_SECRET"
+    value  = var.super_secret
+    secret = true
+  }
 
   bundle {
     id       = checkly_playwright_code_bundle.pw-bundle.id
